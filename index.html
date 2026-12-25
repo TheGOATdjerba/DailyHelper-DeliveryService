@@ -321,7 +321,7 @@
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <button type="button" class="btn btn-ghost hidden" id="globalRetourBtn">← RETOUR</button>
-        <button type="button" class="btn btn-gold-outline" id="openMultiCartBtn" aria-label="Panier">🛒 (0)</button>
+        <button type="button" class="btn btn-gold-outline" id="openMultiCartBtn" aria-label="Panier">PANIER 🛒 (0)</button>
         <button type="button" class="btn btn-ghost hidden" id="openBroadcastBtn">WHATSAPP / SHEET</button>
       </div>
     </div>
@@ -330,22 +330,22 @@
   <main class="container">
     <section class="hero-section">
       <h1 class="hero-title">DAILY HELPER - DELIVERY SERVICE</h1>
-      <p class="hero-subtitle">Vos établissements préférés livrés rapidement à Djerba...</p>
+      <p class="hero-subtitle">Vos établissements préférés livrés rapidement à Djerba</p>
     </section>
 
     <section class="pub-section" id="pubSection" aria-label="Offres et publicités">
       <div class="pub-card" id="pubFallbackCard">
         <div style="flex:1; min-width:200px;">
           <span class="pub-tag">PUB</span>
-          <div class="pub-title">OFFRES &amp; PROMOS DJERBA...</div>
-          <div class="pub-desc">Livraison rapide à Ajim &amp; Houmt Souk...</div>
+          <div class="pub-title">OFFRES &amp; PROMOS DJERBA</div>
+          <div class="pub-desc">Livraison rapide à Ajim &amp; Houmt Souk</div>
         </div>
         <img src="./logo.png" alt="Offres THE GOAT" class="pub-img" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
       </div>
     </section>
 
     <div class="zone-selector-wrap" id="zoneSelectorWrap">
-      <div class="zone-label">Choisissez votre zone...</div>
+      <div class="zone-label">Choisissez votre zone</div>
       <div class="zone-tabs" role="tablist" aria-label="Zones de livraison">
         <button class="zone-btn active" data-zone="Ajim" id="zoneAjim" type="button">AJIM</button>
         <button class="zone-btn" data-zone="Houmt Souk" id="zoneHoumtSouk" type="button">HOUMT SOUK</button>
@@ -356,37 +356,40 @@
       <button type="button" class="hub-card" data-hub="food">
         <div class="hub-icon">🍽️</div>
         <div class="hub-title">FOOD</div>
-        <div class="hub-sub">Restaurant, Café, Pâtisserie...</div>
+        <div class="hub-sub">Restaurant, Café, Pâtisserie</div>
       </button>
       <button type="button" class="hub-card" data-hub="shops">
         <div class="hub-icon">🛍️</div>
         <div class="hub-title">SHOPS</div>
-        <div class="hub-sub">Épicerie, Magasin, Drug Store...</div>
+        <div class="hub-sub">Épicerie, Magasin, Drug Store</div>
       </button>
       <button type="button" class="hub-card" data-hub="pharmacy">
         <div class="hub-icon">💊</div>
         <div class="hub-title">PHARMACY</div>
-        <div class="hub-sub">Bébé, Antalgiques, Ordonnance...</div>
+        <div class="hub-sub">Pharmacies &amp; Ordonnance</div>
       </button>
       <button type="button" class="hub-card" data-hub="bill">
         <div class="hub-icon">🧾</div>
         <div class="hub-title">BILL</div>
-        <div class="hub-sub">Paiement de factures...</div>
+        <div class="hub-sub">Paiement de factures</div>
       </button>
     </section>
 
     <div id="orderFlow">
       <section id="stepRestaurants" class="hidden">
         <div style="display: flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom: 14px;">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-ghost" id="backFromRestaurantsBtn" type="button">← RETOUR</button>
-            <div class="subcat-pills" id="hubSubcatPills" style="margin-bottom:0;"></div>
-          </div>
-          <button class="btn btn-gold-outline" id="reloadDataBtn" type="button">ACTUALISER</button>
+          <div class="subcat-pills" id="hubSubcatPills" style="margin-bottom:0;"></div>
+        </div>
+        <div id="dynamicCategoriesContainer"></div>
+      </section>
+
+      <section id="stepMenu" class="hidden">
+        <div class="menu-header-bar">
+          <h2 class="menu-resto-title" id="menuHeading">MENU</h2>
         </div>
 
         <div class="panel hidden" id="ordonnanceBox" style="margin-bottom:18px;">
-          <h3 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1rem; margin-bottom:8px;">ORDONNANCE PHARMACIE...</h3>
+          <h3 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1rem; margin-bottom:8px;">ORDONNANCE PHARMACIE</h3>
           <div class="form-grid">
             <div class="input-group">
               <label for="ordoName">Nom du client *</label>
@@ -403,7 +406,7 @@
           </div>
           <div class="input-group" style="margin-top:10px;">
             <label for="ordoNotes">Détails médicaments / remarques</label>
-            <textarea id="ordoNotes" rows="2" placeholder="Précisez la pharmacie ou les instructions..."></textarea>
+            <textarea id="ordoNotes" rows="2" placeholder="Précisez les médicaments ou les instructions..."></textarea>
           </div>
           <div style="margin-top:12px; display:flex; justify-content:flex-end;">
             <button type="button" class="btn btn-copper" id="submitOrdoBtn">ENVOYER L'ORDONNANCE</button>
@@ -411,19 +414,11 @@
           <div class="feedback-msg" id="ordoFeedback"></div>
         </div>
 
-        <div id="dynamicCategoriesContainer"></div>
-      </section>
-
-      <section id="stepMenu" class="hidden">
-        <div class="menu-header-bar">
-          <button class="btn btn-ghost" id="backToRestaurantsBtn" type="button">← RETOUR</button>
-          <h2 class="menu-resto-title" id="menuHeading">MENU</h2>
-        </div>
         <div class="menu-cat-pills" id="menuCatPills" aria-label="Catégories du menu"></div>
         <div id="menuCategoriesContainer"></div>
         <div class="cart-summary-bar">
           <div>
-            <div style="font-size: 0.82rem; color: var(--text-muted);" id="step2SummaryCount">0 ARTICLE(S) DANS LE PANIER...</div>
+            <div style="font-size: 0.82rem; color: var(--text-muted);" id="step2SummaryCount">0 ARTICLE(S) DANS LE PANIER</div>
             <div style="font-weight: 700; color: var(--gold-soft); font-size: 1.04rem;" id="step2SummaryTotal">0.000 TND</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -436,8 +431,7 @@
 
       <section id="stepCheckout" class="panel hidden">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
-          <h2 style="font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.12rem; text-transform: uppercase;">LIVRAISON, GPS &amp; VALIDATION...</h2>
-          <button class="btn btn-ghost" id="backToMenuBtn" type="button">← RETOUR</button>
+          <h2 style="font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.12rem; text-transform: uppercase;">LIVRAISON, GPS &amp; VALIDATION</h2>
         </div>
         <form id="orderForm" style="margin-top: 16px;">
           <div class="form-grid">
@@ -464,14 +458,14 @@
           </div>
           <div class="gps-row">
             <button type="button" class="btn btn-gold-outline" id="gpsBtn">ME LOCALISER (GPS)</button>
-            <span class="gps-status" id="gpsStatus">Position GPS non renseignée...</span>
+            <span class="gps-status" id="gpsStatus">Position GPS non renseignée</span>
           </div>
           <div id="cartItems" style="margin-top: 14px;"></div>
           <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--text-muted);">
             <span>FRAIS DE LIVRAISON <button type="button" class="info-i-btn" id="deliveryInfoBtn" title="Infos calcul livraison">i</button></span>
-            <span id="checkoutDeliveryFee">SELON ZONE / GPS...</span>
+            <span id="checkoutDeliveryFee">SELON ZONE / GPS</span>
           </div>
-          <div class="info-note-box" id="deliveryInfoBox">Calculé selon les distances réelles inclus les deux arrêts...</div>
+          <div class="info-note-box" id="deliveryInfoBox">Calculé selon les distances réelles inclus les deux arrêts</div>
           <div id="checkoutSurchargeRow" class="surcharge-line">
             <span id="checkoutSurchargeLabel">MAJORATION</span>
             <span id="checkoutSurchargeAmount">+0.000 TND</span>
@@ -489,11 +483,10 @@
 
       <section id="stepBillPay" class="panel hidden">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
-          <h2 style="font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.12rem; text-transform: uppercase;">DEMANDE DE PAIEMENT DE FACTURE...</h2>
-          <button class="btn btn-ghost" id="backFromBillBtn" type="button">← RETOUR</button>
+          <h2 style="font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.12rem; text-transform: uppercase;">DEMANDE DE PAIEMENT DE FACTURE</h2>
         </div>
         <div class="bill-note-box">
-          Paiement uniquement en espèces et au comptant, sans chèques, virements, cartes ni paiements différés ; les documents et montants doivent être complets et exacts...
+          Paiement uniquement en espèces et au comptant, sans chèques, virements, cartes ni paiements différés ; les documents et montants doivent être complets et exacts
         </div>
         <form id="billForm" style="margin-top: 16px;">
           <div class="form-grid">
@@ -540,7 +533,7 @@
           </div>
           <div class="gps-row">
             <button type="button" class="btn btn-gold-outline" id="billGpsBtn">ME LOCALISER (GPS)</button>
-            <span class="gps-status" id="billGpsStatus">Position GPS non renseignée...</span>
+            <span class="gps-status" id="billGpsStatus">Position GPS non renseignée</span>
           </div>
           <div style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--text-muted);">
             <span>LIVRAISON / FRAIS FIXES (ESPÈCES UNIQUEMENT)</span>
@@ -558,7 +551,7 @@
             <button type="submit" class="btn btn-copper" id="submitBillBtn">ENVOYER LA DEMANDE</button>
           </div>
           <div class="bill-note-box" style="margin-top: 12px;">
-            Engagement confiance &amp; sécurité : prise en charge avec rigueur et traçabilité complète...
+            Engagement confiance &amp; sécurité : prise en charge avec rigueur et traçabilité complète
           </div>
           <div class="feedback-msg" id="billFeedback"></div>
         </form>
@@ -566,8 +559,7 @@
 
       <section id="stepMultiCart" class="panel hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <h2 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1.12rem;">PANIER ÉTABLISSEMENTS...</h2>
-          <button type="button" class="btn btn-ghost" id="backFromMultiBtn">← RETOUR</button>
+          <h2 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1.12rem;">PANIER ÉTABLISSEMENTS</h2>
         </div>
         <div id="multiCartList"></div>
         <div class="form-grid">
@@ -592,7 +584,7 @@
           <span>FRAIS ARRÊTS <button type="button" class="info-i-btn" id="multiInfoBtn" title="Infos calcul livraison">i</button></span>
           <span id="multiFeeDisplay">0.000 TND</span>
         </div>
-        <div class="info-note-box" id="multiInfoBox">Calculé selon les distances réelles inclus les deux arrêts...</div>
+        <div class="info-note-box" id="multiInfoBox">Calculé selon les distances réelles inclus les deux arrêts</div>
         <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" class="btn btn-ghost" id="clearMultiCartBtn">VIDER</button>
           <button type="button" class="btn btn-copper" id="submitMultiOrderBtn">VALIDER LE PANIER</button>
@@ -602,11 +594,10 @@
 
       <section id="stepBroadcast" class="panel hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <h2 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1.12rem;">DIFFUSION WHATSAPP — CONTACTS &amp; OFFRES...</h2>
-          <button type="button" class="btn btn-ghost" id="backFromBroadcastBtn">← RETOUR</button>
+          <h2 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1.12rem;">DIFFUSION WHATSAPP — CONTACTS &amp; OFFRES</h2>
         </div>
         <p class="resto-meta" style="margin-bottom:10px;">
-          Liste des contacts clients (<code>telephone | message</code>)...
+          Liste des contacts clients (<code>telephone | message</code>)
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" class="btn btn-gold-outline" id="loadSheetContactsBtn">CHARGER CONTACTS WHATSAPP</button>
@@ -619,7 +610,7 @@
       <div id="clientOrderTracker" style="display:none; margin-top:16px; padding:14px; border-radius:12px; border:1px solid #d4af37; background:#141414; color:#f5f5f5;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <strong>Suivi de commande : <span id="trackerRef">-</span></strong>
-          <span id="trackerBadge" style="padding:4px 10px; border-radius:999px; background:#262626; font-size:12px;">En attente...</span>
+          <span id="trackerBadge" style="padding:4px 10px; border-radius:999px; background:#262626; font-size:12px;">En attente</span>
         </div>
         <p id="trackerMessage" style="margin:8px 0 6px; font-size:14px; color:#e5e5e5;"></p>
         <small id="trackerMeta" style="display:block; color:#a3a3a3;"></small>
@@ -629,7 +620,7 @@
       <div id="clientBillTracker" style="display:none; margin-top:16px; padding:14px; border-radius:12px; border:1px solid #d4af37; background:#141414; color:#f5f5f5;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <strong>Suivi de facture : <span id="billTrackerRef">-</span></strong>
-          <span id="billTrackerBadge" style="padding:4px 10px; border-radius:999px; background:#262626; font-size:12px;">Demande en attente...</span>
+          <span id="billTrackerBadge" style="padding:4px 10px; border-radius:999px; background:#262626; font-size:12px;">Demande en attente</span>
         </div>
         <p id="billTrackerMessage" style="margin:8px 0 6px; font-size:14px; color:#e5e5e5;"></p>
         <small id="billTrackerMeta" style="display:block; color:#a3a3a3;"></small>
@@ -637,7 +628,7 @@
       </div>
 
       <section class="panel" id="ratingBox" style="margin-top:18px;">
-        <h3 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1rem; margin-bottom:8px;">ÉVALUER THE GOAT...</h3>
+        <h3 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1rem; margin-bottom:8px;">ÉVALUER THE GOAT</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <select id="ratingStars" style="max-width:160px;">
             <option value="5">★★★★★ (5/5)</option>
@@ -656,22 +647,22 @@
     <section class="highlights-grid" aria-label="Points forts du service">
       <div class="highlight-card">
         <div class="highlight-icon" aria-hidden="true">🍽️</div>
-        <div class="highlight-title">CHOIX VARIÉ...</div>
-        <div class="highlight-desc">Restaurants, cafés et adresses locales...</div>
+        <div class="highlight-title">CHOIX VARIÉ</div>
+        <div class="highlight-desc">Restaurants, cafés et adresses locales</div>
       </div>
       <div class="highlight-card">
         <div class="highlight-icon" aria-hidden="true">⚡</div>
-        <div class="highlight-title">LIVRAISON RAPIDE...</div>
-        <div class="highlight-desc">Prise en charge directe avec GPS...</div>
+        <div class="highlight-title">LIVRAISON RAPIDE</div>
+        <div class="highlight-desc">Prise en charge directe avec GPS</div>
       </div>
       <div class="highlight-card">
         <div class="highlight-icon" aria-hidden="true">📍</div>
-        <div class="highlight-title">PROXIMITÉ...</div>
-        <div class="highlight-desc">Service local fiable à Djerba...</div>
+        <div class="highlight-title">PROXIMITÉ</div>
+        <div class="highlight-desc">Service local fiable à Djerba</div>
       </div>
     </section>
 
-    <footer class="site-footer">THE GOAT — DJERBA DELIVERY • AJIM &amp; HOUMT SOUK...</footer>
+    <footer class="site-footer">THE GOAT — DJERBA DELIVERY • AJIM &amp; HOUMT SOUK</footer>
     <div style="display:flex; justify-content:center; margin-top:16px; margin-bottom:10px;">
       <button type="button" class="btn btn-ghost" id="soundToggleBtn" aria-label="Son">🔊 SON ACTIVÉ</button>
     </div>
@@ -687,7 +678,7 @@
     const NIGHT_SURCHARGE_TND = 1.0;
     const EXTRA_CONDITION_TND = 1.0;
     window.TG_EXTRA_FEE = Boolean(window.TG_EXTRA_FEE);
-    const OUT_OF_ZONE_MSG = "Désolé, votre localisation est hors de notre secteur de livraison actuel (Ajim / Houmt Souk)...";
+    const OUT_OF_ZONE_MSG = "Désolé, votre localisation est hors de notre secteur de livraison actuel (Ajim / Houmt Souk)";
     const FALLBACK_DATA = { restaurants: [], menus: [], pubs: [] };
     const IS_ADMIN = new URLSearchParams(window.location.search).get("admin") === "1";
 
@@ -733,11 +724,8 @@
       stepMultiCart: document.getElementById("stepMultiCart"),
       stepBroadcast: document.getElementById("stepBroadcast"),
       zoneBtns: document.querySelectorAll(".zone-btn"),
-      reloadDataBtn: document.getElementById("reloadDataBtn"),
       pubSection: document.getElementById("pubSection"),
       dynamicCategoriesContainer: document.getElementById("dynamicCategoriesContainer"),
-      backFromRestaurantsBtn: document.getElementById("backFromRestaurantsBtn"),
-      backToRestaurantsBtn: document.getElementById("backToRestaurantsBtn"),
       menuHeading: document.getElementById("menuHeading"),
       menuCatPills: document.getElementById("menuCatPills"),
       menuCategoriesContainer: document.getElementById("menuCategoriesContainer"),
@@ -745,7 +733,6 @@
       step2SummaryTotal: document.getElementById("step2SummaryTotal"),
       confirmCartBtn: document.getElementById("confirmCartBtn"),
       menuFeedback: document.getElementById("menuFeedback"),
-      backToMenuBtn: document.getElementById("backToMenuBtn"),
       cartItems: document.getElementById("cartItems"),
       cartTotal: document.getElementById("cartTotal"),
       checkoutDeliveryFee: document.getElementById("checkoutDeliveryFee"),
@@ -757,7 +744,6 @@
       orderForm: document.getElementById("orderForm"),
       submitOrderBtn: document.getElementById("submitOrderBtn"),
       orderFeedback: document.getElementById("orderFeedback"),
-      backFromBillBtn: document.getElementById("backFromBillBtn"),
       billForm: document.getElementById("billForm"),
       billZone: document.getElementById("billZone"),
       billType: document.getElementById("billType"),
@@ -836,6 +822,16 @@
       return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
     function toUpper(str) { return String(str ?? "").trim().toLocaleUpperCase("fr-FR"); }
+    function stripZoneFromTitle(title, zoneName) {
+      const cleanTitle = String(title ?? "").trim();
+      const cleanZone = String(zoneName ?? "").trim();
+      if (!cleanZone) return cleanTitle;
+      const escapedZone = cleanZone.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return cleanTitle
+        .replace(new RegExp(`(?:\\s*[—–-]\\s*)?${escapedZone}$`, "i"), "")
+        .replace(new RegExp(`^${escapedZone}(?:\\s*[—–-]\\s*)?`, "i"), "")
+        .trim();
+    }
     function normalizeImageUrl(val) {
       let cleaned = String(val ?? "").trim();
       if (!cleaned) return "";
@@ -932,25 +928,56 @@
       }
       return fallback;
     }
+
     function getPlaceCategoryKey(place) {
       const rawType = String(getField(place, ["type", "categorie", "catégorie", "genre", "kind"], "")).trim();
       const normType = normalizeText(rawType);
-      const name = normalizeText(getField(place, ["nom", "name", "restaurant", "titre"], ""));
-      if (!normType) return (name.startsWith("cafe ") || name.includes(" café") || name.includes(" cafe")) ? "cafe" : "restaurant";
+      const rawAll = normalizeText(
+        `${rawType} ${getField(place, ["specialite", "spécialité", "sous_categorie", "nom", "name"], "")}`
+      );
+
+      if (["pharmacie", "pharmacies", "pharmacy"].includes(normType) || normType.includes("pharmacie")) return "pharmacie";
       if (["cafe", "café", "cafes", "cafés"].includes(normType) || normType.includes("coffee")) return "cafe";
-      if (["restaurant", "restaurants", "resto", "restos"].includes(normType)) return "restaurant";
       if (["patisserie", "pâtisserie", "patisseries", "pâtisseries"].includes(normType)) return "patisserie";
-      if (["pharmacie", "pharmacies", "pharmacy"].includes(normType)) return "pharmacie";
-      if (["boutique", "boutiques", "magasin", "magasins", "shop", "shops", "boucher", "poulet", "epicerie", "épicerie"].includes(normType)) return "boutique";
-      return normType;
+      if (["restaurant", "restaurants", "resto", "restos"].includes(normType)) return "restaurant";
+
+      if (/drug\s*store|drugstore|hammas|hmmas|حماص/.test(rawAll)) return "drugstore";
+      if (/boulangerie|boulanger|makhbaza|مخبزة/.test(rawAll)) return "boulangerie";
+      if (/boucherie|boucher|jazar|جزار/.test(rawAll)) return "boucherie";
+      if (/poulet|volaille|djaj|دجاج/.test(rawAll)) return "poulet";
+      if (/poissonnerie|poisson|samak|حوات/.test(rawAll)) return "poissonnerie";
+      if (/legumes|légumes|fruits|khodra|خضرة/.test(rawAll)) return "legumes";
+      if (/epicerie|épicerie|alimentation|superette|supérette|attar|عطار/.test(rawAll)) return "epicerie";
+      if (["boutique", "boutiques", "magasin", "magasins", "shop", "shops"].includes(normType)) return "boutique";
+
+      return normType || "boutique";
     }
+
     function getCategorySectionTitle(categoryKey, samplePlace, zoneUpper) {
       const rawType = String(getField(samplePlace, ["type", "categorie", "catégorie", "genre", "kind"], "")).trim();
-      const labelMap = { restaurant: "RESTAURANTS...", cafe: "CAFÉS...", patisserie: "PÂTISSERIES...", pharmacie: "PHARMACIES...", boutique: "BOUTIQUES..." };
+      const labelMap = {
+        restaurant: "RESTAURANTS",
+        cafe: "CAFÉS",
+        patisserie: "PÂTISSERIES",
+        pharmacie: "PHARMACIES",
+        boutique: "MAGASINS",
+        epicerie: "ÉPICERIES",
+        drugstore: "DRUG STORE",
+        boulangerie: "BOULANGERIES",
+        boucherie: "BOUCHERIES",
+        poulet: "VOLAILLES",
+        poissonnerie: "POISSONNERIES",
+        legumes: "LÉGUMES & FRUITS"
+      };
       let label = labelMap[categoryKey];
-      if (!label) { const base = toUpper(rawType || categoryKey); label = (base.endsWith("S") ? base : `${base}S`) + "..."; }
-      return `${label} — ${zoneUpper}`;
+      if (!label) {
+        const base = toUpper(stripZoneFromTitle(rawType || categoryKey, zoneUpper));
+        label = base.endsWith("S") ? base : `${base}S`;
+      }
+      const cleanLabel = stripZoneFromTitle(label, zoneUpper);
+      return `${cleanLabel} — ${zoneUpper}`;
     }
+
     function getMenuItemCategoryKey(item) {
       const norm = normalizeText(String(getField(item, ["catégorie", "categorie", "category", "type", "famille"], "")).trim());
       if (!norm) return "autres";
@@ -964,8 +991,8 @@
     }
     function getMenuItemCategoryLabel(catKey, sampleItem) {
       const rawCat = String(getField(sampleItem, ["catégorie", "categorie", "category", "type", "famille"], "")).trim();
-      const map = { pizza: "PIZZAS...", tabouna: "TABOUNA...", tacos: "TACOS...", burger: "BURGERS...", bowl: "BOWLS...", ciabatta: "CIABATTA...", autres: "AUTRES..." };
-      return map[catKey] || (toUpper(rawCat || catKey) + "...");
+      const map = { pizza: "PIZZAS", tabouna: "TABOUNA", tacos: "TACOS", burger: "BURGERS", bowl: "BOWLS", ciabatta: "CIABATTA", autres: "AUTRES" };
+      return map[catKey] || toUpper(rawCat || catKey);
     }
     function parsePriceNum(val) {
       if (typeof val === "number") return Number.isFinite(val) ? val : 0;
@@ -1014,11 +1041,11 @@
     function renderPubs() {
       const activePubs = (state.pubs || []).filter(isActivePub);
       if (!activePubs.length) {
-        el.pubSection.innerHTML = `<div class="pub-card" id="pubFallbackCard"><div style="flex:1; min-width:200px;"><span class="pub-tag">PUB</span><div class="pub-title">OFFRES &amp; PROMOS DJERBA...</div><div class="pub-desc">Livraison rapide à Ajim &amp; Houmt Souk...</div></div><img src="./logo.png" alt="Offres THE GOAT" class="pub-img" referrerpolicy="no-referrer" onerror="this.style.display='none'" /></div>`;
+        el.pubSection.innerHTML = `<div class="pub-card" id="pubFallbackCard"><div style="flex:1; min-width:200px;"><span class="pub-tag">PUB</span><div class="pub-title">OFFRES &amp; PROMOS DJERBA</div><div class="pub-desc">Livraison rapide à Ajim &amp; Houmt Souk</div></div><img src="./logo.png" alt="Offres THE GOAT" class="pub-img" referrerpolicy="no-referrer" onerror="this.style.display='none'" /></div>`;
         return;
       }
       el.pubSection.innerHTML = activePubs.map((p) => {
-        const titleUpper = toUpper(getField(p, ["titre", "title", "nom", "offre"], "OFFRE SPÉCIALE..."));
+        const titleUpper = toUpper(getField(p, ["titre", "title", "nom", "offre"], "OFFRE SPÉCIALE"));
         const desc = escapeHtml(getField(p, ["description", "desc", "texte", "message"], ""));
         const tag = escapeHtml(toUpper(getField(p, ["badge", "tag", "categorie", "catégorie"], "PUB")));
         const rawImg = getField(p, ["image", "img", "photo", "video", "url", "image_url", "photo_url", "visuel"], "");
@@ -1027,7 +1054,7 @@
     }
     function getRestaurantId(r) { return String(getField(r, ["id", "resto_id", "restaurant_id", "code", "nom", "name"], "")).trim(); }
     function buildPlaceCard(r) {
-      const name = toUpper(getField(r, ["nom", "name", "restaurant", "titre"], "ÉTABLISSEMENT..."));
+      const name = toUpper(getField(r, ["nom", "name", "restaurant", "titre"], "ÉTABLISSEMENT"));
       const initial = escapeHtml(name.charAt(0) || "G");
       const subLabel = getField(r, ["specialite", "spécialité", "cuisine", "type", "categorie", "catégorie"], "");
       const open = isRestaurantOpen(r);
@@ -1037,37 +1064,79 @@
       const bannerHtml = renderMediaElement(rawBanner, `${name} BANNER`, "menu-img");
       const card = document.createElement("div");
       card.className = "resto-card";
-      card.innerHTML = `${bannerHtml}<div class="resto-top"><div class="resto-header-left">${logoHtml}<div class="resto-name">${escapeHtml(name)}</div></div><span class="badge ${open ? "badge-open" : "badge-closed"}">${open ? "OUVERT" : "FERMÉ"}</span></div>${subLabel ? `<div class="resto-meta">${escapeHtml(subLabel)}...</div>` : ""}`;
+      card.innerHTML = `${bannerHtml}<div class="resto-top"><div class="resto-header-left">${logoHtml}<div class="resto-name">${escapeHtml(name)}</div></div><span class="badge ${open ? "badge-open" : "badge-closed"}">${open ? "OUVERT" : "FERMÉ"}</span></div>${subLabel ? `<div class="resto-meta">${escapeHtml(subLabel)}</div>` : ""}`;
       card.addEventListener("click", () => {
         state.selectedRestaurant = r; state.selectedMenuCategory = "ALL"; state.cart = {};
         el.menuFeedback.className = "feedback-msg"; el.menuFeedback.textContent = ""; goToStep(2);
       });
       return card;
     }
+
+    function getZonePlacesForHub() {
+      const targetZone = normalizeText(state.zone);
+      return (state.restaurants || []).filter((r) => {
+        const z = normalizeText(getField(r, ["zone", "ville", "secteur", "region", "région"], ""));
+        const zoneOk = !z || z === targetZone || z.includes(targetZone);
+        if (!zoneOk) return false;
+        const cat = getPlaceCategoryKey(r);
+        const raw = normalizeText(`${getField(r, ["type", "categorie", "catégorie", "specialite", "spécialité", "sous_categorie", "nom"], "")}`);
+        if (state.hub === "food") return ["restaurant", "cafe", "patisserie"].includes(cat);
+        if (state.hub === "shops") return ["boutique", "epicerie", "drugstore", "boulangerie", "boucherie", "poulet", "poissonnerie", "legumes"].includes(cat) || /magasin|boucher|poulet|hammas|hmmas|حماص|epicerie|drug|shop|boulanger|poisson|legume/.test(raw);
+        if (state.hub === "pharmacy") return cat === "pharmacie" || /pharmacie/.test(raw);
+        return true;
+      });
+    }
+
     function renderHubSubcats() {
       const pills = el.hubSubcatPills;
       if (!pills) return;
-      const configs = {
-        food: [{ key: "ALL", label: "TOUT FOOD..." }, { key: "restaurant", label: "RESTAURANTS..." }, { key: "cafe", label: "CAFÉS..." }, { key: "patisserie", label: "PÂTISSERIES..." }],
-        shops: [{ key: "ALL", label: "TOUT SHOPS..." }, { key: "epicerie", label: "ÉPICERIE..." }, { key: "magasin", label: "MAGASIN..." }, { key: "drugstore", label: "DRUG STORE..." }],
-        pharmacy: [{ key: "ALL", label: "TOUT PHARMACY..." }, { key: "bebe", label: "BÉBÉ..." }, { key: "antalgique", label: "ANTALGIQUES..." }, { key: "soins", label: "SOINS..." }],
-        bill: []
+      if (state.hub === "pharmacy" || state.hub === "bill") {
+        pills.innerHTML = "";
+        return;
+      }
+      const places = getZonePlacesForHub();
+      const dynamicKeys = Array.from(new Set(places.map((p) => getPlaceCategoryKey(p))));
+      const labelMap = {
+        restaurant: "RESTAURANTS",
+        cafe: "CAFÉS",
+        patisserie: "PÂTISSERIES",
+        boutique: "MAGASINS",
+        epicerie: "ÉPICERIES",
+        drugstore: "DRUG STORE",
+        boulangerie: "BOULANGERIES",
+        boucherie: "BOUCHERIES",
+        poulet: "VOLAILLES",
+        poissonnerie: "POISSONNERIES",
+        legumes: "LÉGUMES & FRUITS"
       };
-      const list = configs[state.hub] || [];
-      pills.innerHTML = list.map((c) => `<button type="button" class="menu-pill-btn ${state.subcat === c.key ? "active" : ""}" data-subcat="${c.key}">${c.label}</button>`).join("");
+      const configs = [
+        { key: "ALL", label: "TOUT" },
+        ...dynamicKeys.map((k) => ({
+          key: k,
+          label: labelMap[k] || toUpper(k)
+        }))
+      ];
+      pills.innerHTML = configs.map((c) => `<button type="button" class="menu-pill-btn ${state.subcat === c.key ? "active" : ""}" data-subcat="${c.key}">${c.label}</button>`).join("");
       pills.querySelectorAll("[data-subcat]").forEach((b) => {
         b.addEventListener("click", () => { state.subcat = b.dataset.subcat; renderHubSubcats(); renderRestaurants(); });
       });
-      if (el.ordonnanceBox) el.ordonnanceBox.classList.toggle("hidden", state.hub !== "pharmacy");
     }
+
     function matchesHubAndSubcat(place) {
       const cat = getPlaceCategoryKey(place);
-      const raw = normalizeText(`${getField(place, ["type", "categorie", "catégorie", "specialite", "spécialité", "sous_categorie", "nom"], "")}`);
-      if (state.hub === "food") return ["restaurant", "cafe", "patisserie"].includes(cat) && (state.subcat === "ALL" || cat === state.subcat);
-      if (state.hub === "shops") return (cat === "boutique" || /magasin|boucher|poulet|hmmas|epicerie|drug|shop/.test(raw)) && (state.subcat === "ALL" || raw.includes(state.subcat));
-      if (state.hub === "pharmacy") return (cat === "pharmacie" || /pharmacie|bebe|biberon|antalgique|doliprane|paracetamol|soin/.test(raw)) && (state.subcat === "ALL" || raw.includes(state.subcat));
+      if (state.hub === "food") {
+        return ["restaurant", "cafe", "patisserie"].includes(cat) && (state.subcat === "ALL" || cat === state.subcat);
+      }
+      if (state.hub === "shops") {
+        const isShop = ["boutique", "epicerie", "drugstore", "boulangerie", "boucherie", "poulet", "poissonnerie", "legumes"].includes(cat);
+        return isShop && (state.subcat === "ALL" || cat === state.subcat);
+      }
+      if (state.hub === "pharmacy") {
+        return cat === "pharmacie";
+      }
       return true;
     }
+
     function renderRestaurants() {
       if (!state.hub) { el.dynamicCategoriesContainer.innerHTML = ""; return; }
       renderHubSubcats();
@@ -1078,7 +1147,7 @@
       });
       el.dynamicCategoriesContainer.innerHTML = "";
       if (!filtered.length) {
-        el.dynamicCategoriesContainer.innerHTML = `<div class="category-group" style="text-align:center; padding:36px 16px;"><div class="section-heading" style="justify-content:center;"><span>COMING SOON — ${escapeHtml(zoneUpper)}...</span></div><p class="empty-state">Bientôt disponible dans cette catégorie / zone...</p></div>`;
+        el.dynamicCategoriesContainer.innerHTML = `<div class="category-group" style="text-align:center; padding:36px 16px;"><div class="section-heading" style="justify-content:center;"><span>COMING SOON — ${escapeHtml(zoneUpper)}</span></div><p class="empty-state">Bientôt disponible dans cette catégorie / zone</p></div>`;
         return;
       }
       const groupsMap = new Map();
@@ -1093,6 +1162,7 @@
         el.dynamicCategoriesContainer.appendChild(groupEl);
       });
     }
+
     function getMenuItemId(item, idx) {
       const rawId = String(getField(item, ["id", "plat_id", "menu_id", "code"], "")).trim();
       const name = String(getField(item, ["nom", "name", "plat", "titre"], "ARTICLE")).trim();
@@ -1103,8 +1173,8 @@
       const restoId = String(getField(resto, ["id", "resto_id", "restaurant_id"], "")).trim();
       const restoName = normalizeText(getField(resto, ["nom", "name", "restaurant", "titre"], ""));
       return (state.menus || []).filter((m) => {
-        const itemRestoId = String(getField(m, ["restaurant_id", "resto_id", "id_restaurant"], "")).trim();
-        const itemRestoName = normalizeText(getField(m, ["restaurant", "resto", "nom_restaurant"], ""));
+        const itemRestoId = String(getField(m, ["restaurant_id", "resto_id", "id_restaurant", "shop_id"], "")).trim();
+        const itemRestoName = normalizeText(getField(m, ["restaurant", "resto", "nom_restaurant", "shop"], ""));
         if (restoId && itemRestoId && itemRestoId === restoId) return true;
         if (restoName && itemRestoName && itemRestoName === restoName) return true;
         return !itemRestoId && !itemRestoName;
@@ -1117,13 +1187,13 @@
     }
     function buildMenuCard(item, idx) {
       const itemKey = getMenuItemId(item, idx);
-      const name = toUpper(getField(item, ["nom", "name", "plat", "titre"], "ARTICLE..."));
+      const name = toUpper(getField(item, ["nom", "name", "plat", "titre"], "ARTICLE"));
       const desc = getField(item, ["description", "desc", "details", "détails"], "");
       const priceNum = parsePriceNum(getField(item, ["prix", "price", "tarif"], 0));
       const rawPhoto = getField(item, ["photo", "image", "img", "video", "photo_url", "image_url", "visuel"], "");
       const currentQty = state.cart[itemKey]?.qty || 0;
       const card = document.createElement("div"); card.className = "menu-card";
-      card.innerHTML = `<div>${renderMediaElement(rawPhoto, name, "menu-img")}<div class="menu-title">${escapeHtml(name)}</div>${desc ? `<div class="menu-desc" style="margin-top:4px;">${escapeHtml(desc)}...</div>` : ""}</div><div class="menu-footer"><div class="menu-price">${formatPrice(priceNum)}</div><div class="qty-controls"><button type="button" class="qty-btn qty-minus">-</button><input type="number" min="0" class="qty-input" value="${currentQty}" /><button type="button" class="qty-btn qty-plus">+</button></div></div>`;
+      card.innerHTML = `<div>${renderMediaElement(rawPhoto, name, "menu-img")}<div class="menu-title">${escapeHtml(name)}</div>${desc ? `<div class="menu-desc" style="margin-top:4px;">${escapeHtml(desc)}</div>` : ""}</div><div class="menu-footer"><div class="menu-price">${formatPrice(priceNum)}</div><div class="qty-controls"><button type="button" class="qty-btn qty-minus">-</button><input type="number" min="0" class="qty-input" value="${currentQty}" /><button type="button" class="qty-btn qty-plus">+</button></div></div>`;
       const minusBtn = card.querySelector(".qty-minus"), plusBtn = card.querySelector(".qty-plus"), qtyInput = card.querySelector(".qty-input");
       const syncInput = (val) => { const safe = Math.max(0, parseInt(val, 10) || 0); qtyInput.value = safe; setCartQty(itemKey, { name, price: priceNum }, safe); };
       minusBtn.addEventListener("click", () => syncInput((parseInt(qtyInput.value, 10) || 0) - 1));
@@ -1131,18 +1201,26 @@
       qtyInput.addEventListener("change", () => syncInput(qtyInput.value));
       return card;
     }
+
     function renderMenus() {
       const resto = state.selectedRestaurant; if (!resto) return;
       const restoName = toUpper(getField(resto, ["nom", "name", "restaurant", "titre"], "MENU"));
-      el.menuHeading.textContent = restoName; updateStep2Summary();
+      el.menuHeading.textContent = restoName;
+      const isPharmacy = state.hub === "pharmacy" || getPlaceCategoryKey(resto) === "pharmacie";
+      if (el.ordonnanceBox) {
+        el.ordonnanceBox.classList.toggle("hidden", !isPharmacy);
+        const ordoTitle = el.ordonnanceBox.querySelector("h3");
+        if (ordoTitle) ordoTitle.textContent = isPharmacy ? `ORDONNANCE — ${restoName}` : "ORDONNANCE PHARMACIE";
+      }
+      updateStep2Summary();
       const items = getRestaurantMenus();
-      if (!items.length) { el.menuCatPills.innerHTML = ""; el.menuCategoriesContainer.innerHTML = `<p class="empty-state">Aucun article disponible pour ${escapeHtml(restoName)}...</p>`; return; }
+      if (!items.length) { el.menuCatPills.innerHTML = ""; el.menuCategoriesContainer.innerHTML = `<p class="empty-state">Aucun article disponible pour ${escapeHtml(restoName)}</p>`; return; }
       const catMap = new Map();
       items.forEach((item, idx) => { const k = getMenuItemCategoryKey(item); if (!catMap.has(k)) catMap.set(k, { key: k, label: getMenuItemCategoryLabel(k, item), entries: [] }); catMap.get(k).entries.push({ item, idx }); });
       const allCategories = Array.from(catMap.values());
       if (state.selectedMenuCategory !== "ALL" && !catMap.has(state.selectedMenuCategory)) state.selectedMenuCategory = "ALL";
       el.menuCatPills.innerHTML = "";
-      const allBtn = document.createElement("button"); allBtn.type = "button"; allBtn.className = `menu-pill-btn ${state.selectedMenuCategory === "ALL" ? "active" : ""}`; allBtn.textContent = "TOUT...";
+      const allBtn = document.createElement("button"); allBtn.type = "button"; allBtn.className = `menu-pill-btn ${state.selectedMenuCategory === "ALL" ? "active" : ""}`; allBtn.textContent = "TOUT";
       allBtn.addEventListener("click", () => { state.selectedMenuCategory = "ALL"; renderMenus(); }); el.menuCatPills.appendChild(allBtn);
       allCategories.forEach((catObj) => {
         const btn = document.createElement("button"); btn.type = "button"; btn.className = `menu-pill-btn ${state.selectedMenuCategory === catObj.key ? "active" : ""}`; btn.textContent = catObj.label;
@@ -1158,13 +1236,14 @@
         block.appendChild(gridEl); el.menuCategoriesContainer.appendChild(block);
       });
     }
+
     function getCartTotals() { const list = Object.values(state.cart); return { list, count: list.reduce((s, i) => s + i.qty, 0), subtotal: list.reduce((s, i) => s + i.qty * i.price, 0) }; }
     function updateMultiBadge() {
       const btn = document.getElementById("openMultiCartBtn"); if (!btn) return;
       const totalItems = state.multiCart.reduce((s, g) => s + g.items.reduce((a, b) => a + b.qty, 0), 0);
-      btn.textContent = `🛒 (${totalItems})`;
+      btn.textContent = `PANIER 🛒 (${totalItems})`;
     }
-    function updateStep2Summary() { const { count, subtotal } = getCartTotals(); el.step2SummaryCount.textContent = `${count} ARTICLE(S) DANS LE PANIER...`; el.step2SummaryTotal.textContent = formatPrice(subtotal); }
+    function updateStep2Summary() { const { count, subtotal } = getCartTotals(); el.step2SummaryCount.textContent = `${count} ARTICLE(S) DANS LE PANIER`; el.step2SummaryTotal.textContent = formatPrice(subtotal); }
     function computeBaseDeliveryFee(distanceKm) { if (typeof distanceKm !== "number" || Number.isNaN(distanceKm)) return null; return Number((1.5 + Math.max(0, Math.ceil(distanceKm / 0.5)) * 0.5).toFixed(3)); }
     function computeDeliveryFee(distanceKm) { const baseFee = computeBaseDeliveryFee(distanceKm); if (baseFee === null) return null; return Number((baseFee + getActiveSurcharges().total).toFixed(3)); }
     function haversineKm(lat1, lng1, lat2, lng2) {
@@ -1177,24 +1256,24 @@
       const { list, subtotal } = getCartTotals(), surchargeInfo = getActiveSurcharges();
       updateSurchargeRowUI(el.checkoutSurchargeRow, el.checkoutSurchargeLabel, el.checkoutSurchargeAmount, surchargeInfo);
       const stopExtra = (document.getElementById("stopAddress")?.value || "").trim() ? 1.5 : 0;
-      if (!list.length) { el.cartItems.innerHTML = `<p class="empty-state">Votre panier est vide...</p>`; el.cartTotal.textContent = formatPrice(0); el.checkoutDeliveryFee.textContent = formatPrice(0); return; }
+      if (!list.length) { el.cartItems.innerHTML = `<p class="empty-state">Votre panier est vide</p>`; el.cartTotal.textContent = formatPrice(0); el.checkoutDeliveryFee.textContent = formatPrice(0); return; }
       el.cartItems.innerHTML = list.map((item) => `<div class="cart-item"><span>${escapeHtml(item.name)} × ${item.qty}</span><strong>${formatPrice(item.qty * item.price)}</strong></div>`).join("");
       const r = state.selectedRestaurant;
       const rLat = parseFloat(String(getField(r, ["lat", "latitude"], "")).replace(",", ".")), rLng = parseFloat(String(getField(r, ["lng", "lon", "longitude"], "")).replace(",", "."));
       const cLat = parseFloat(state.gps.lat), cLng = parseFloat(state.gps.lng);
       if (!Number.isNaN(rLat) && !Number.isNaN(rLng) && !Number.isNaN(cLat) && !Number.isNaN(cLng)) {
         const dist = haversineKm(rLat, rLng, cLat, cLng);
-        if (dist > MAX_DELIVERY_KM) { el.checkoutDeliveryFee.textContent = "HORS ZONE..."; el.cartTotal.textContent = formatPrice(subtotal); showFeedback(el.orderFeedback, OUT_OF_ZONE_MSG, false); return; }
+        if (dist > MAX_DELIVERY_KM) { el.checkoutDeliveryFee.textContent = "HORS ZONE"; el.cartTotal.textContent = formatPrice(subtotal); showFeedback(el.orderFeedback, OUT_OF_ZONE_MSG, false); return; }
         const baseFee = (computeBaseDeliveryFee(dist) || 0) + stopExtra;
         el.checkoutDeliveryFee.textContent = formatPrice(baseFee); el.cartTotal.textContent = formatPrice(subtotal + baseFee + surchargeInfo.total);
       } else {
-        el.checkoutDeliveryFee.textContent = stopExtra ? formatPrice(stopExtra) : "SELON ZONE / GPS...";
+        el.checkoutDeliveryFee.textContent = stopExtra ? formatPrice(stopExtra) : "SELON ZONE / GPS";
         el.cartTotal.textContent = formatPrice(subtotal + stopExtra + surchargeInfo.total);
       }
     }
     function renderMultiCart() {
       const box = document.getElementById("multiCartList"), feeEl = document.getElementById("multiFeeDisplay"); if (!box) return;
-      if (!state.multiCart.length) { box.innerHTML = `<p class="empty-state">Aucun établissement ajouté...</p>`; if (feeEl) feeEl.textContent = formatPrice(0); return; }
+      if (!state.multiCart.length) { box.innerHTML = `<p class="empty-state">Aucun établissement ajouté</p>`; if (feeEl) feeEl.textContent = formatPrice(0); return; }
       box.innerHTML = state.multiCart.map((g, idx) => `<div class="panel" style="padding:12px; margin-bottom:10px;"><div style="display:flex; justify-content:space-between; align-items:center;"><strong>${escapeHtml(g.restaurant)}</strong><button type="button" class="btn btn-ghost" onclick="removeMultiGroup(${idx})">Supprimer</button></div>${g.items.map((i) => `<div class="cart-item"><span>${escapeHtml(i.name)} × ${i.qty}</span><strong>${formatPrice(i.qty * i.price)}</strong></div>`).join("")}</div>`).join("");
       const stopsCount = Math.max(0, state.multiCart.length - 1) + ((document.getElementById("multiStopAddr")?.value || "").trim() ? 1 : 0);
       if (feeEl) feeEl.textContent = formatPrice(Number((2.5 + stopsCount * 1.5 + getActiveSurcharges().total).toFixed(3)));
@@ -1209,55 +1288,57 @@
       if (el.billTotalDisplay) el.billTotalDisplay.textContent = formatPrice(billAmt + serviceFee + surchargeInfo.total);
     }
     function showFeedback(targetEl, msg, isOk) { targetEl.textContent = msg; targetEl.className = `feedback-msg show ${isOk ? "feedback-ok" : "feedback-err"}`; }
+
     async function loadStoreData() {
-  try {
-    const res = await fetch(`${APPS_SCRIPT_URL}?action=get_init&_t=${Date.now()}`, {
-      method: "GET",
-      cache: "no-store"
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=get_init&_t=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
 
-    const foodRows = extractArray(data, ["restaurants", "food", "etablissements", "établissements", "lieux", "stores"]);
-    const shopRows = extractArray(data, ["shops", "boutiques", "magasins"]).map((s) => ({
-      ...s,
-      type: s.type || s.categorie || s.catégorie || "boutique"
-    }));
-    const pharmaRows = extractArray(data, ["pharmacy", "pharmacies"]).map((p) => ({
-      ...p,
-      type: p.type || p.categorie || p.catégorie || "pharmacie"
-    }));
+        const foodRows = extractArray(data, ["restaurants", "food", "etablissements", "établissements", "lieux", "stores"]);
+        const shopRows = extractArray(data, ["shops", "boutiques", "magasins"]).map((s) => ({
+          ...s,
+          type: s.type || s.categorie || s.catégorie || "boutique"
+        }));
+        const pharmaRows = extractArray(data, ["pharmacy", "pharmacies"])
+          .filter((p) => String(p.type || "").toLowerCase() !== "ordonnance")
+          .map((p) => ({
+            ...p,
+            type: p.type || p.categorie || p.catégorie || "pharmacie"
+          }));
 
-    const seen = new Set();
-    state.restaurants = [...foodRows, ...shopRows, ...pharmaRows].filter((item) => {
-      const key = `${normalizeText(getField(item, ["id", "nom", "name"], ""))}|${normalizeText(getField(item, ["zone"], ""))}`;
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+        const seen = new Set();
+        state.restaurants = [...foodRows, ...shopRows, ...pharmaRows].filter((item) => {
+          const key = `${normalizeText(getField(item, ["id", "nom", "name"], ""))}|${normalizeText(getField(item, ["zone"], ""))}`;
+          if (!key || seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
 
-    const baseMenus = extractArray(data, ["menus", "plats", "articles", "items"]);
-    const shopMenus = extractArray(data, ["shops_menus", "shop_menus"]);
-    state.menus = [...baseMenus, ...shopMenus];
+        const baseMenus = extractArray(data, ["menus", "plats", "articles", "items"]);
+        const shopMenus = extractArray(data, ["shops_menus", "shop_menus"]);
+        state.menus = [...baseMenus, ...shopMenus];
 
-    state.pubs = extractArray(data, ["pubs", "pub", "publicites", "publicités", "annonces", "offres"]);
-  } catch (_) {
-    state.restaurants = [...FALLBACK_DATA.restaurants];
-    state.menus = [...FALLBACK_DATA.menus];
-    state.pubs = [...FALLBACK_DATA.pubs];
-  }
-  renderPubs();
-  if (state.step === 1 && state.hub) renderRestaurants();
-  if (state.step === 2) renderMenus();
-  if (state.step === 3) renderCheckoutCart();
-  if (state.step === 4) updateBillTotals();
-}
+        state.pubs = extractArray(data, ["pubs", "pub", "publicites", "publicités", "annonces", "offres"]);
+      } catch (_) {
+        state.restaurants = [...FALLBACK_DATA.restaurants];
+        state.menus = [...FALLBACK_DATA.menus];
+        state.pubs = [...FALLBACK_DATA.pubs];
+      }
+      renderPubs();
+      if (state.step === 1 && state.hub) renderRestaurants();
+      if (state.step === 2) renderMenus();
+      if (state.step === 3) renderCheckoutCart();
+      if (state.step === 4) updateBillTotals();
+    }
 
     function bindEvents() {
       applyAdminVisibility();
       syncZoneUI();
       el.globalRetourBtn?.addEventListener("click", goBack);
-      el.backFromRestaurantsBtn?.addEventListener("click", goBack);
 
       const soundBtn = document.getElementById("soundToggleBtn");
       if (soundBtn) {
@@ -1284,43 +1365,43 @@
 
       document.getElementById("addStoreToMultiBtn")?.addEventListener("click", () => {
         const { list } = getCartTotals();
-        if (!list.length) return showFeedback(el.menuFeedback, "Ajoutez au moins un article...", false);
+        if (!list.length) return showFeedback(el.menuFeedback, "Ajoutez au moins un article", false);
         const rName = String(getField(state.selectedRestaurant, ["nom", "name", "restaurant", "titre"], "ÉTABLISSEMENT"));
         state.multiCart.push({ restaurant: rName, restaurant_id: getRestaurantId(state.selectedRestaurant), items: list });
         state.cart = {}; updateStep2Summary(); updateMultiBadge();
-        showFeedback(el.menuFeedback, `Ajouté au panier (${rName})...`, true);
+        showFeedback(el.menuFeedback, `Ajouté au panier (${rName})`, true);
       });
 
       document.getElementById("openMultiCartBtn")?.addEventListener("click", () => goToStep(5));
-      document.getElementById("backFromMultiBtn")?.addEventListener("click", goBack);
       document.getElementById("clearMultiCartBtn")?.addEventListener("click", () => { state.multiCart = []; updateMultiBadge(); renderMultiCart(); });
       document.getElementById("submitMultiOrderBtn")?.addEventListener("click", async () => {
         const fb = document.getElementById("multiFeedback");
-        if (!state.multiCart.length) return showFeedback(fb, "Panier vide...", false);
+        if (!state.multiCart.length) return showFeedback(fb, "Panier vide", false);
         const name = (document.getElementById("multiClientName")?.value || "").trim(), phone = (document.getElementById("multiClientPhone")?.value || "").trim(), addr = (document.getElementById("multiClientAddr")?.value || "").trim(), stopAddr = (document.getElementById("multiStopAddr")?.value || "").trim();
-        if (!name || !phone || !addr) return showFeedback(fb, "Remplissez nom, téléphone et adresse...", false);
+        if (!name || !phone || !addr) return showFeedback(fb, "Remplissez nom, téléphone et adresse", false);
         const subtotal = state.multiCart.reduce((s, g) => s + g.items.reduce((a, b) => a + b.qty * b.price, 0), 0);
         const fee = Number((2.5 + (Math.max(0, state.multiCart.length - 1) + (stopAddr ? 1 : 0)) * 1.5 + getActiveSurcharges().total).toFixed(3));
         try {
           const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "create_order", zone: state.zone, restaurant: state.multiCart.map((g) => g.restaurant).join(" + "), stop_address: stopAddr, client_nom: name, client_telephone: phone, adress: addr, items: state.multiCart.flatMap((g) => g.items.map((i) => ({ ...i, restaurant: g.restaurant }))), sous_total: subtotal.toFixed(3), frais_livraison: fee.toFixed(3), total: (subtotal + fee).toFixed(3) }) });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) { state.multiCart = []; updateMultiBadge(); renderMultiCart(); showFeedback(fb, "Commande envoyée !", true); }
-          else showFeedback(fb, data.error || "Erreur d'envoi...", false);
-        } catch (_) { showFeedback(fb, "Erreur réseau...", false); }
+          else showFeedback(fb, data.error || "Erreur d'envoi", false);
+        } catch (_) { showFeedback(fb, "Erreur réseau", false); }
       });
 
       document.getElementById("submitOrdoBtn")?.addEventListener("click", async () => {
         const fb = document.getElementById("ordoFeedback"), name = (document.getElementById("ordoName")?.value || "").trim(), phone = (document.getElementById("ordoPhone")?.value || "").trim(), notes = (document.getElementById("ordoNotes")?.value || "").trim(), file = document.getElementById("ordoFile")?.files?.[0];
-        if (!name || !phone) return showFeedback(fb, "Nom et téléphone obligatoires...", false);
+        if (!name || !phone) return showFeedback(fb, "Nom et téléphone obligatoires", false);
+        const restoName = state.selectedRestaurant ? String(getField(state.selectedRestaurant, ["nom", "name", "restaurant", "titre"], "")).trim() : "";
+        const restoId = state.selectedRestaurant ? getRestaurantId(state.selectedRestaurant) : "";
         try {
-          const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "create_ordonnance", zone: state.zone, client_nom: name, client_telephone: phone, fichier_nom: file ? file.name : "", notes }) });
+          const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "create_ordonnance", zone: state.zone, pharmacie: restoName, restaurant: restoName, restaurant_id: restoId, client_nom: name, client_telephone: phone, fichier_nom: file ? file.name : "", notes }) });
           const data = await res.json().catch(() => ({}));
-          if (res.ok && data.ok !== false) showFeedback(fb, "Ordonnance envoyée !", true); else showFeedback(fb, data.error || "Erreur lors de l'envoi...", false);
-        } catch (_) { showFeedback(fb, "Erreur réseau...", false); }
+          if (res.ok && data.ok !== false) showFeedback(fb, "Ordonnance envoyée !", true); else showFeedback(fb, data.error || "Erreur lors de l'envoi", false);
+        } catch (_) { showFeedback(fb, "Erreur réseau", false); }
       });
 
       document.getElementById("openBroadcastBtn")?.addEventListener("click", () => { if (IS_ADMIN) goToStep(6); });
-      document.getElementById("backFromBroadcastBtn")?.addEventListener("click", goBack);
       document.getElementById("loadSheetContactsBtn")?.addEventListener("click", async () => {
         const fb = document.getElementById("broadcastFeedback");
         try {
@@ -1331,8 +1412,8 @@
           if (input && rows.length) input.value = rows.map((r) => `${r.phone || r.telephone || ""} | ${r.message || ""}`).join("\n");
           const wrap = document.getElementById("broadcastActions");
           if (wrap) wrap.innerHTML = rows.map((r) => `<a class="btn btn-gold-outline" href="https://wa.me/${String(r.phone || r.telephone || "").replace(/[^\d]/g, "")}?text=${encodeURIComponent(String(r.message || ""))}" target="_blank" rel="noopener noreferrer">Envoyer WhatsApp → ${escapeHtml(String(r.phone || r.telephone || "").replace(/[^\d]/g, ""))}</a>`).join("");
-          showFeedback(fb, `${rows.length} contact(s) chargé(s)...`, true);
-        } catch (_) { showFeedback(fb, "Impossible de charger la liste...", false); }
+          showFeedback(fb, `${rows.length} contact(s) chargé(s)`, true);
+        } catch (_) { showFeedback(fb, "Impossible de charger la liste", false); }
       });
 
       document.getElementById("submitRatingBtn")?.addEventListener("click", async () => {
@@ -1340,8 +1421,8 @@
         try {
           const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "submit_rating", zone: state.zone, rating: Number(rating), comment }) });
           const data = await res.json().catch(() => ({}));
-          if (res.ok && data.ok !== false) showFeedback(fb, "Merci pour votre avis !", true); else showFeedback(fb, data.error || "Erreur d'envoi...", false);
-        } catch (_) { showFeedback(fb, "Erreur réseau...", false); }
+          if (res.ok && data.ok !== false) showFeedback(fb, "Merci pour votre avis !", true); else showFeedback(fb, data.error || "Erreur d'envoi", false);
+        } catch (_) { showFeedback(fb, "Erreur réseau", false); }
       });
 
       el.brandHomeBtn.addEventListener("click", () => {
@@ -1350,16 +1431,15 @@
         goToStep(0, false);
       });
 
-      el.backFromBillBtn?.addEventListener("click", () => { el.billFeedback.className = "feedback-msg"; goBack(); });
       el.billAmount?.addEventListener("input", updateBillTotals);
       el.billGpsBtn?.addEventListener("click", () => {
-        if (!navigator.geolocation) { el.billGpsStatus.textContent = "Géolocalisation non supportée..."; return; }
+        if (!navigator.geolocation) { el.billGpsStatus.textContent = "Géolocalisation non supportée"; return; }
         el.billGpsBtn.disabled = true;
         navigator.geolocation.getCurrentPosition((pos) => {
           const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
           state.billGps = { lat, lng, mapUrl: `https://www.google.com/maps?q=${lat},${lng}` };
           el.billGpsStatus.textContent = `Position enregistrée (${lat}, ${lng})`; el.billGpsBtn.disabled = false;
-        }, () => { el.billGpsStatus.textContent = "Impossible d'obtenir la position..."; el.billGpsBtn.disabled = false; });
+        }, () => { el.billGpsStatus.textContent = "Impossible d'obtenir la position"; el.billGpsBtn.disabled = false; });
       });
       el.billForm?.addEventListener("submit", async (e) => {
         e.preventDefault(); el.billFeedback.className = "feedback-msg";
@@ -1368,16 +1448,16 @@
         const clientNom = el.billClientName.value.trim(), clientTel = el.billClientPhone.value.trim(), clientAddr = el.billClientAddress.value.trim();
         const billType = el.billType.value, billRef = el.billRef.value.trim(), zoneVal = el.billZone.value || state.zone, notesVal = el.billNotes.value.trim();
         state.zone = zoneVal; saveZone(zoneVal); syncZoneUI();
-        el.submitBillBtn.disabled = true; el.submitBillBtn.textContent = "ENVOI EN COURS...";
+        el.submitBillBtn.disabled = true; el.submitBillBtn.textContent = "ENVOI EN COURS";
         try {
           const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "create_facture", type: "facture", zone: zoneVal, type_facture: billType, reference_facture: billRef, montant_facture: billAmt.toFixed(3), frais_service: serviceFee.toFixed(3), majoration: surchargeInfo.total.toFixed(3), majoration_detail: surchargeInfo.label || "AUCUNE", total_especes: totalCash.toFixed(3), mode_paiement: "especes_uniquement_avec_facture", client_nom: clientNom, client_telephone: clientTel, adress: clientAddr, client_name: clientNom, client_phone: clientTel, client_address: clientAddr, notes: notesVal, gps_lat: state.billGps.lat, gps_lng: state.billGps.lng, gps_lien: state.billGps.mapUrl }) });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) {
-            playGoatSound("success"); showFeedback(el.billFeedback, `Demande enregistrée (${totalCash.toFixed(3)} TND)...`, true);
+            playGoatSound("success"); showFeedback(el.billFeedback, `Demande enregistrée (${totalCash.toFixed(3)} TND)`, true);
             if (billRef && typeof window.startClientBillTracking === "function") window.startClientBillTracking(billRef);
             el.billForm.reset(); syncZoneUI(); state.billGps = { lat: "", lng: "", mapUrl: "" }; updateBillTotals();
-          } else showFeedback(el.billFeedback, data.error || "Erreur lors de l'envoi...", false);
-        } catch (_) { showFeedback(el.billFeedback, "Erreur réseau...", false); }
+          } else showFeedback(el.billFeedback, data.error || "Erreur lors de l'envoi", false);
+        } catch (_) { showFeedback(el.billFeedback, "Erreur réseau", false); }
         finally { el.submitBillBtn.disabled = false; el.submitBillBtn.textContent = "ENVOYER LA DEMANDE"; }
       });
 
@@ -1390,22 +1470,19 @@
           if (state.step === 4) updateBillTotals();
         });
       });
-      el.reloadDataBtn.addEventListener("click", async () => { el.reloadDataBtn.disabled = true; el.reloadDataBtn.textContent = "CHARGEMENT..."; await loadStoreData(); el.reloadDataBtn.disabled = false; el.reloadDataBtn.textContent = "ACTUALISER"; });
-      el.backToRestaurantsBtn.addEventListener("click", () => { state.selectedMenuCategory = "ALL"; state.cart = {}; goBack(); });
-      el.confirmCartBtn.addEventListener("click", () => { if (getCartTotals().count <= 0) return showFeedback(el.menuFeedback, "Veuillez ajouter au moins un article...", false); el.menuFeedback.className = "feedback-msg"; goToStep(3); });
-      el.backToMenuBtn.addEventListener("click", () => { el.orderFeedback.className = "feedback-msg"; goBack(); });
+
       el.gpsBtn.addEventListener("click", () => {
-        if (!navigator.geolocation) { el.gpsStatus.textContent = "Géolocalisation non supportée..."; return; }
+        if (!navigator.geolocation) { el.gpsStatus.textContent = "Géolocalisation non supportée"; return; }
         el.gpsBtn.disabled = true;
         navigator.geolocation.getCurrentPosition((pos) => {
           const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
           state.gps = { lat, lng, mapUrl: `https://www.google.com/maps?q=${lat},${lng}` };
           el.gpsStatus.textContent = `Position enregistrée (${lat}, ${lng})`; el.gpsBtn.disabled = false; renderCheckoutCart();
-        }, () => { el.gpsStatus.textContent = "Impossible d'obtenir la position..."; el.gpsBtn.disabled = false; });
+        }, () => { el.gpsStatus.textContent = "Impossible d'obtenir la position"; el.gpsBtn.disabled = false; });
       });
       el.orderForm.addEventListener("submit", async (e) => {
         e.preventDefault(); el.orderFeedback.className = "feedback-msg";
-        const { list, subtotal } = getCartTotals(); if (!list.length) return showFeedback(el.orderFeedback, "Votre panier est vide...", false);
+        const { list, subtotal } = getCartTotals(); if (!list.length) return showFeedback(el.orderFeedback, "Votre panier est vide", false);
         const r = state.selectedRestaurant, rLat = parseFloat(String(getField(r, ["lat", "latitude"], "")).replace(",", ".")), rLng = parseFloat(String(getField(r, ["lng", "lon", "longitude"], "")).replace(",", "."));
         const cLat = parseFloat(state.gps.lat), cLng = parseFloat(state.gps.lng), stopAddr = (document.getElementById("stopAddress")?.value || "").trim(), stopExtra = stopAddr ? 1.5 : 0, surchargeInfo = getActiveSurcharges();
         let deliveryFee = surchargeInfo.total + stopExtra;
@@ -1416,7 +1493,7 @@
         }
         const sousTotalNum = Number(subtotal.toFixed(3)), fraisNum = Number(deliveryFee.toFixed(3)), totalNum = Number((sousTotalNum + fraisNum).toFixed(3));
         const clientNom = document.getElementById("clientName").value.trim(), clientTel = document.getElementById("clientPhone").value.trim(), clientAddr = document.getElementById("clientAddress").value.trim();
-        el.submitOrderBtn.disabled = true; el.submitOrderBtn.textContent = "ENVOI EN COURS...";
+        el.submitOrderBtn.disabled = true; el.submitOrderBtn.textContent = "ENVOI EN COURS";
         try {
           const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "create_order", zone: state.zone, restaurant: getField(r, ["nom", "name", "restaurant", "titre"], ""), restaurant_id: getRestaurantId(r), stop_address: stopAddr, client_nom: clientNom, client_telephone: clientTel, adress: clientAddr, client_name: clientNom, client_phone: clientTel, client_address: clientAddr, notes: document.getElementById("orderNotes").value.trim(), gps_lat: state.gps.lat, gps_lng: state.gps.lng, gps_lien: state.gps.mapUrl, items: list, sous_total: sousTotalNum.toFixed(3), frais_livraison: fraisNum.toFixed(3), majoration: surchargeInfo.total.toFixed(3), majoration_detail: surchargeInfo.label || "AUCUNE", total: totalNum.toFixed(3) }) });
           const data = await res.json().catch(() => ({}));
@@ -1426,8 +1503,8 @@
             const createdRef = data?.ref || data?.order_ref || data?.order?.ref || "";
             if (window.startClientOrderTracking && createdRef) window.startClientOrderTracking(createdRef);
             renderCheckoutCart();
-          } else showFeedback(el.orderFeedback, data.error || "Erreur lors de l'envoi...", false);
-        } catch (_) { showFeedback(el.orderFeedback, "Erreur réseau...", false); }
+          } else showFeedback(el.orderFeedback, data.error || "Erreur lors de l'envoi", false);
+        } catch (_) { showFeedback(el.orderFeedback, "Erreur réseau", false); }
         finally { el.submitOrderBtn.disabled = false; el.submitOrderBtn.textContent = "VALIDER LA COMMANDE"; }
       });
       if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
@@ -1437,10 +1514,10 @@
   <script>
     (function () {
       const K = "tg_last_order_ref"; let T = null;
-      const M = { nouvelle: { l: "Nouvelle commande", m: "Votre commande est enregistrée..." }, acceptee: { l: "Acceptée", m: "Un livreur a accepté votre commande..." }, en_preparation: { l: "En préparation", m: "Le restaurant prépare votre commande..." }, en_route: { l: "En route", m: "Le livreur est en route..." }, livree: { l: "Livrée", m: "Votre commande a bien été livrée !" } };
+      const M = { nouvelle: { l: "Nouvelle commande", m: "Votre commande est enregistrée" }, acceptee: { l: "Acceptée", m: "Un livreur a accepté votre commande" }, en_preparation: { l: "En préparation", m: "Le restaurant prépare votre commande" }, en_route: { l: "En route", m: "Le livreur est en route" }, livree: { l: "Livrée", m: "Votre commande a bien été livrée !" } };
       function R(o) {
         const b = document.getElementById("clientOrderTracker"); if (!b || !o) return; b.style.display = "block";
-        const s = String(o.statut || "nouvelle").toLowerCase().replace(/\s+/g, "_"), info = M[s] || { l: o.statut || "En cours", m: "Mise à jour en cours..." };
+        const s = String(o.statut || "nouvelle").toLowerCase().replace(/\s+/g, "_"), info = M[s] || { l: o.statut || "En cours", m: "Mise à jour en cours" };
         document.getElementById("trackerRef").textContent = o.ref ? "#" + o.ref : "-"; document.getElementById("trackerBadge").textContent = info.l;
         document.getElementById("trackerMessage").textContent = info.m; document.getElementById("trackerMeta").textContent = `Restaurant : ${o.restaurant || "-"} • Zone : ${o.zone || "-"} • Total : ${Number(o.total || 0).toFixed(3)} TND`;
       }
@@ -1456,10 +1533,10 @@
   <script>
     (function () {
       const K = "tg_last_bill_ref"; let T = null;
-      const S = { demande_en_attente: { l: "Demande en attente", m: "Votre demande est enregistrée..." }, en_attente: { l: "Demande en attente", m: "Votre demande est enregistrée..." }, demande_acceptee: { l: "Demande acceptée", m: "Collecte en cours..." }, acceptee: { l: "Demande acceptée", m: "Collecte en cours..." }, en_cours_de_reglement: { l: "En cours de règlement", m: "Paiement en cours..." }, en_route: { l: "En cours de règlement", m: "Paiement en cours..." }, facture_payee: { l: "Facture payée", m: "Votre facture a bien été réglée !" }, payee: { l: "Facture payée", m: "Votre facture a bien été réglée !" } };
+      const S = { demande_en_attente: { l: "Demande en attente", m: "Votre demande est enregistrée" }, en_attente: { l: "Demande en attente", m: "Votre demande est enregistrée" }, demande_acceptee: { l: "Demande acceptée", m: "Collecte en cours" }, acceptee: { l: "Demande acceptée", m: "Collecte en cours" }, en_cours_de_reglement: { l: "En cours de règlement", m: "Paiement en cours" }, en_route: { l: "En cours de règlement", m: "Paiement en cours" }, facture_payee: { l: "Facture payée", m: "Votre facture a bien été réglée !" }, payee: { l: "Facture payée", m: "Votre facture a bien été réglée !" } };
       function R(f) {
         const b = document.getElementById("clientBillTracker"); if (!b || !f) return; b.style.display = "block";
-        const key = String(f.statut || "demande_en_attente").toLowerCase().trim().replace(/\s+/g, "_"), info = S[key] || { l: f.statut || "Demande en attente", m: "Mise à jour en cours..." };
+        const key = String(f.statut || "demande_en_attente").toLowerCase().trim().replace(/\s+/g, "_"), info = S[key] || { l: f.statut || "Demande en attente", m: "Mise à jour en cours" };
         document.getElementById("billTrackerRef").textContent = f.ref ? "#" + f.ref : "-"; document.getElementById("billTrackerBadge").textContent = info.l;
         document.getElementById("billTrackerMessage").textContent = info.m; document.getElementById("billTrackerMeta").textContent = `Type : ${f.type || "-"} • Zone : ${f.zone || "-"} • Total : ${Number(f.total || 0).toFixed(3)} TND`;
       }
