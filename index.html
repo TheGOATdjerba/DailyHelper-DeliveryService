@@ -1210,22 +1210,49 @@
     }
     function showFeedback(targetEl, msg, isOk) { targetEl.textContent = msg; targetEl.className = `feedback-msg show ${isOk ? "feedback-ok" : "feedback-err"}`; }
     async function loadStoreData() {
-      try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=get_init&_t=${Date.now()}`, { method: "GET", cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        state.restaurants = mergeWithFallback(extractArray(data, ["restaurants", "etablissements", "établissements", "lieux", "stores"]));
-        state.menus = mergeWithFallback(extractArray(data, ["menus", "plats", "articles", "items"]));
-        state.pubs = extractArray(data, ["pubs", "pub", "publicites", "publicités", "annonces", "offres"]);
-      } catch (_) {
-        state.restaurants = [...FALLBACK_DATA.restaurants]; state.menus = [...FALLBACK_DATA.menus]; state.pubs = [...FALLBACK_DATA.pubs];
-      }
-      renderPubs();
-      if (state.step === 1 && state.hub) renderRestaurants();
-      if (state.step === 2) renderMenus();
-      if (state.step === 3) renderCheckoutCart();
-      if (state.step === 4) updateBillTotals();
-    }
+  try {
+    const res = await fetch(`${APPS_SCRIPT_URL}?action=get_init&_t=${Date.now()}`, {
+      method: "GET",
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    const foodRows = extractArray(data, ["restaurants", "food", "etablissements", "établissements", "lieux", "stores"]);
+    const shopRows = extractArray(data, ["shops", "boutiques", "magasins"]).map((s) => ({
+      ...s,
+      type: s.type || s.categorie || s.catégorie || "boutique"
+    }));
+    const pharmaRows = extractArray(data, ["pharmacy", "pharmacies"]).map((p) => ({
+      ...p,
+      type: p.type || p.categorie || p.catégorie || "pharmacie"
+    }));
+
+    const seen = new Set();
+    state.restaurants = [...foodRows, ...shopRows, ...pharmaRows].filter((item) => {
+      const key = `${normalizeText(getField(item, ["id", "nom", "name"], ""))}|${normalizeText(getField(item, ["zone"], ""))}`;
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    const baseMenus = extractArray(data, ["menus", "plats", "articles", "items"]);
+    const shopMenus = extractArray(data, ["shops_menus", "shop_menus"]);
+    state.menus = [...baseMenus, ...shopMenus];
+
+    state.pubs = extractArray(data, ["pubs", "pub", "publicites", "publicités", "annonces", "offres"]);
+  } catch (_) {
+    state.restaurants = [...FALLBACK_DATA.restaurants];
+    state.menus = [...FALLBACK_DATA.menus];
+    state.pubs = [...FALLBACK_DATA.pubs];
+  }
+  renderPubs();
+  if (state.step === 1 && state.hub) renderRestaurants();
+  if (state.step === 2) renderMenus();
+  if (state.step === 3) renderCheckoutCart();
+  if (state.step === 4) updateBillTotals();
+}
+
     function bindEvents() {
       applyAdminVisibility();
       syncZoneUI();
