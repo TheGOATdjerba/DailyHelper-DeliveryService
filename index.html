@@ -257,6 +257,68 @@
     .qty-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--gold-wood); background: var(--bg-olive-deep); color: var(--gold-soft); font-weight: 700; cursor: pointer; }
     .qty-input { width: 48px; height: 30px; text-align: center; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-olive-deep); color: var(--text-main); font-weight: 700; font-size: 0.88rem; }
     .panel { background: var(--surface-olive); backdrop-filter: blur(8px); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-card); margin-bottom: 24px; }
+    .rating-box {
+      margin-top: 32px;
+      margin-bottom: 18px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+    }
+    .rating-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .rating-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-soft);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .star-rating-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      direction: ltr;
+    }
+    .star-btn {
+      background: transparent;
+      border: none;
+      color: rgba(227, 197, 139, 0.28);
+      font-size: 1.25rem;
+      line-height: 1;
+      padding: 2px 3px;
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .star-btn:hover,
+    .star-btn:focus-visible {
+      transform: scale(1.15);
+      outline: none;
+    }
+    .star-btn.active {
+      color: #f4c44e;
+      text-shadow: 0 0 8px rgba(244, 196, 78, 0.35);
+    }
+    .rating-bottom-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .rating-bottom-row .input {
+      flex: 1 1 180px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+    }
+    .rating-bottom-row .btn {
+      padding: 8px 13px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
     .cart-summary-bar {
       background: rgba(24, 31, 19, 0.95); border: 1.5px solid var(--copper-bright); border-radius: var(--radius-md);
       padding: 14px 16px; margin-top: 20px; display: flex; align-items: center; justify-content: space-between;
@@ -330,7 +392,7 @@
   <main class="container">
     <section class="hero-section">
       <h1 class="hero-title">DAILY HELPER - DELIVERY SERVICE</h1>
-      <p class="hero-subtitle">Vos établissements préférés livrés rapidement à Djerba</p>
+      <p class="hero-subtitle">Bien plus qu’une livraison, un coup de main au quotidien.</p>
     </section>
 
     <section class="pub-section" id="pubSection" aria-label="Offres et publicités">
@@ -356,17 +418,17 @@
       <button type="button" class="hub-card" data-hub="food">
         <div class="hub-icon">🍽️</div>
         <div class="hub-title">FOOD</div>
-        <div class="hub-sub">Restaurant, Café, Pâtisserie</div>
+        <div class="hub-sub">Restaurant, café, pâtisserie...</div>
       </button>
       <button type="button" class="hub-card" data-hub="shops">
         <div class="hub-icon">🛍️</div>
         <div class="hub-title">SHOPS</div>
-        <div class="hub-sub">Épicerie, Magasin, Drug Store</div>
+        <div class="hub-sub">Épicerie, magasin, drugstore...</div>
       </button>
       <button type="button" class="hub-card" data-hub="pharmacy">
         <div class="hub-icon">💊</div>
         <div class="hub-title">PHARMACY</div>
-        <div class="hub-sub">Pharmacies &amp; Ordonnance</div>
+        <div class="hub-sub">Pharmacies &amp; ordonnance</div>
       </button>
       <button type="button" class="hub-card" data-hub="bill">
         <div class="hub-icon">🧾</div>
@@ -627,17 +689,20 @@
         <button type="button" id="billTrackerRefreshBtn" style="margin-top:10px; padding:8px 12px; border-radius:8px; border:none; background:#d4af37; color:#111; font-weight:600; cursor:pointer;">Actualiser le statut</button>
       </div>
 
-      <section class="panel" id="ratingBox" style="margin-top:18px;">
-        <h3 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1rem; margin-bottom:8px;">ÉVALUER THE GOAT</h3>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <select id="ratingStars" style="max-width:160px;">
-            <option value="5">★★★★★ (5/5)</option>
-            <option value="4">★★★★☆ (4/5)</option>
-            <option value="3">★★★☆☆ (3/5)</option>
-            <option value="2">★★☆☆☆ (2/5)</option>
-            <option value="1">★☆☆☆☆ (1/5)</option>
-          </select>
-          <input class="input" id="ratingComment" type="text" placeholder="Votre commentaire..." style="flex:1; min-width:200px;" />
+      <section class="panel rating-box" id="ratingBox">
+        <div class="rating-top-row">
+          <h3 class="rating-title">ÉVALUER THE GOAT</h3>
+          <div class="star-rating-picker" id="starRatingPicker" role="radiogroup" aria-label="Note sur 5 étoiles">
+            <button type="button" class="star-btn active" data-value="1" aria-label="1 étoile">★</button>
+            <button type="button" class="star-btn active" data-value="2" aria-label="2 étoiles">★</button>
+            <button type="button" class="star-btn active" data-value="3" aria-label="3 étoiles">★</button>
+            <button type="button" class="star-btn active" data-value="4" aria-label="4 étoiles">★</button>
+            <button type="button" class="star-btn active" data-value="5" aria-label="5 étoiles">★</button>
+          </div>
+          <input type="hidden" id="ratingStars" value="5" />
+        </div>
+        <div class="rating-bottom-row">
+          <input class="input" id="ratingComment" type="text" placeholder="Votre commentaire..." />
           <button type="button" class="btn btn-gold-outline" id="submitRatingBtn">ENVOYER L'AVIS</button>
         </div>
         <div class="feedback-msg" id="ratingFeedback"></div>
@@ -936,7 +1001,7 @@
         `${rawType} ${getField(place, ["specialite", "spécialité", "sous_categorie", "nom", "name"], "")}`
       );
 
-      if (["pharmacie", "pharmacies", "pharmacy"].includes(normType) || normType.includes("pharmacie")) return "pharmacie";
+      if (["pharmacie", "pharmacies", "pharmacy", "pharma"].includes(normType) || normType.includes("pharmacie")) return "pharmacie";
       if (["cafe", "café", "cafes", "cafés"].includes(normType) || normType.includes("coffee")) return "cafe";
       if (["patisserie", "pâtisserie", "patisseries", "pâtisseries"].includes(normType)) return "patisserie";
       if (["restaurant", "restaurants", "resto", "restos"].includes(normType)) return "restaurant";
@@ -1037,7 +1102,6 @@
       }
       return [];
     }
-    function mergeWithFallback(sheetList) { return Array.isArray(sheetList) ? sheetList : []; }
     function renderPubs() {
       const activePubs = (state.pubs || []).filter(isActivePub);
       if (!activePubs.length) {
@@ -1077,13 +1141,12 @@
       return (state.restaurants || []).filter((r) => {
         const z = normalizeText(getField(r, ["zone", "ville", "secteur", "region", "région"], ""));
         const zoneOk = !z || z === targetZone || z.includes(targetZone);
-        if (!zoneOk) return false;
         const cat = getPlaceCategoryKey(r);
         const raw = normalizeText(`${getField(r, ["type", "categorie", "catégorie", "specialite", "spécialité", "sous_categorie", "nom"], "")}`);
-        if (state.hub === "food") return ["restaurant", "cafe", "patisserie"].includes(cat);
-        if (state.hub === "shops") return ["boutique", "epicerie", "drugstore", "boulangerie", "boucherie", "poulet", "poissonnerie", "legumes"].includes(cat) || /magasin|boucher|poulet|hammas|hmmas|حماص|epicerie|drug|shop|boulanger|poisson|legume/.test(raw);
-        if (state.hub === "pharmacy") return cat === "pharmacie" || /pharmacie/.test(raw);
-        return true;
+        if (state.hub === "food") return zoneOk && ["restaurant", "cafe", "patisserie"].includes(cat);
+        if (state.hub === "shops") return zoneOk && (["boutique", "epicerie", "drugstore", "boulangerie", "boucherie", "poulet", "poissonnerie", "legumes"].includes(cat) || /magasin|boucher|poulet|hammas|hmmas|حماص|epicerie|drug|shop|boulanger|poisson|legume/.test(raw));
+        if (state.hub === "pharmacy") return zoneOk && (cat === "pharmacie" || /pharmacie/.test(raw));
+        return zoneOk;
       });
     }
 
@@ -1109,13 +1172,10 @@
         poissonnerie: "POISSONNERIES",
         legumes: "LÉGUMES & FRUITS"
       };
-      const configs = [
-        { key: "ALL", label: "TOUT" },
-        ...dynamicKeys.map((k) => ({
-          key: k,
-          label: labelMap[k] || toUpper(k)
-        }))
-      ];
+      const configs = dynamicKeys.map((k) => ({
+        key: k,
+        label: labelMap[k] || toUpper(k)
+      }));
       pills.innerHTML = configs.map((c) => `<button type="button" class="menu-pill-btn ${state.subcat === c.key ? "active" : ""}" data-subcat="${c.key}">${c.label}</button>`).join("");
       pills.querySelectorAll("[data-subcat]").forEach((b) => {
         b.addEventListener("click", () => { state.subcat = b.dataset.subcat; renderHubSubcats(); renderRestaurants(); });
@@ -1143,7 +1203,8 @@
       const zoneUpper = toUpper(state.zone), targetZone = normalizeText(state.zone);
       const filtered = (state.restaurants || []).filter((r) => {
         const z = normalizeText(getField(r, ["zone", "ville", "secteur", "region", "région"], ""));
-        return (!z || z === targetZone || z.includes(targetZone)) && matchesHubAndSubcat(r);
+        const zoneOk = !z || z === targetZone || z.includes(targetZone);
+        return zoneOk && matchesHubAndSubcat(r);
       });
       el.dynamicCategoriesContainer.innerHTML = "";
       if (!filtered.length) {
@@ -1289,6 +1350,36 @@
     }
     function showFeedback(targetEl, msg, isOk) { targetEl.textContent = msg; targetEl.className = `feedback-msg show ${isOk ? "feedback-ok" : "feedback-err"}`; }
 
+    function initStarRatingPicker() {
+      const picker = document.getElementById("starRatingPicker");
+      const hiddenInput = document.getElementById("ratingStars");
+      if (!picker || !hiddenInput) return;
+      const btns = Array.from(picker.querySelectorAll(".star-btn"));
+      let selectedVal = parseInt(hiddenInput.value, 10) || 5;
+
+      const paint = (val) => {
+        btns.forEach((b) => {
+          const v = parseInt(b.dataset.value, 10) || 0;
+          b.classList.toggle("active", v <= val);
+        });
+      };
+
+      paint(selectedVal);
+
+      btns.forEach((btn) => {
+        const val = parseInt(btn.dataset.value, 10) || 5;
+        btn.addEventListener("mouseenter", () => paint(val));
+        btn.addEventListener("focus", () => paint(val));
+        btn.addEventListener("click", () => {
+          selectedVal = val;
+          hiddenInput.value = String(val);
+          paint(selectedVal);
+        });
+      });
+
+      picker.addEventListener("mouseleave", () => paint(selectedVal));
+    }
+
     async function loadStoreData() {
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=get_init&_t=${Date.now()}`, {
@@ -1303,7 +1394,7 @@
           ...s,
           type: s.type || s.categorie || s.catégorie || "boutique"
         }));
-        const pharmaRows = extractArray(data, ["pharmacy", "pharmacies"])
+        const pharmaRows = extractArray(data, ["pharmacy", "pharmacies", "pharma", "pharmacies_list", "pharmacien"])
           .filter((p) => String(p.type || "").toLowerCase() !== "ordonnance")
           .map((p) => ({
             ...p,
@@ -1338,6 +1429,7 @@
     function bindEvents() {
       applyAdminVisibility();
       syncZoneUI();
+      initStarRatingPicker();
       el.globalRetourBtn?.addEventListener("click", goBack);
 
       const soundBtn = document.getElementById("soundToggleBtn");
@@ -1421,7 +1513,7 @@
         try {
           const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "submit_rating", zone: state.zone, rating: Number(rating), comment }) });
           const data = await res.json().catch(() => ({}));
-          if (res.ok && data.ok !== false) showFeedback(fb, "Merci pour votre avis !", true); else showFeedback(fb, data.error || "Erreur d'envoi", false);
+          if (res.ok && data.ok !== false) { showFeedback(fb, "Merci pour votre avis !", true); document.getElementById("ratingComment").value = ""; } else showFeedback(fb, data.error || "Erreur d'envoi", false);
         } catch (_) { showFeedback(fb, "Erreur réseau", false); }
       });
 
